@@ -1,6 +1,6 @@
 # 靈寶畢法 — Linbao Bifa Calendar 2.0
 
-Standalone multilingual static web application. No server, API key, account or external translation service is required. Russian, Ukrainian, English, German and Spanish interface and calendar commentary. Chinese terms and trigram symbols are retained.
+Standalone multilingual static web application. No server, API key, account or external translation service is required. Russian, Ukrainian, English, German, Spanish and French interface and calendar commentary. Chinese terms and trigram symbols are retained.
 
 ## Publish on GitHub Pages
 
