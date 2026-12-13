@@ -172,4 +172,4 @@ li=langs.indexOf(document.getElementById('lang').value);selected=G.parse(q.get('
 window.addEventListener('linbao:state',e=>{let {date,lang}=e.detail,n=langs.indexOf(lang),d=G.parse(date),changed=n!==li;syncing=true;try{if(valid(d)&&d!==selected&&(!changed||new Date(selected).getUTCFullYear()>=1900&&new Date(selected).getUTCFullYear()<=2100)){setDate(d,true);search()}if(changed){li=n;language()}else render()}finally{syncing=false}});
 
 })();
-</script></body></html>
+</script><script src="personal.js"></script></body></html>
