@@ -37,7 +37,7 @@ function today(){const d=new Date();return G.date(d.getFullYear(),d.getMonth()+1
 function opt(v,s){return '<option value="'+v+'">'+esc(s)+'</option>'}
 function stemText(s){return s.glyph+' · '+s.name+' ('+s.element+' '+s.polarity+')'}
 function branchText(b){return b.glyph+' · '+b.name+' ('+b.animal+' · '+b.element+' '+b.polarity+')'}
-function filters(){return ['stem','branch','pair'].map(k=>Number($(k).value))}
+function filters(){return ['stem','branch','pair'].map(k=>$(k).value===''?-1:Number($(k).value))}
 function matches(i){let [s,b,p]=filters();return (s>=0||b>=0||p>=0)&&(s<0||i%10===s)&&(b<0||i%12===b)&&(p<0||i===p)}
 function valid(t){return Number.isFinite(t)&&Number.isFinite(G.parse(G.iso(t)))}
 function setDate(d,sync=false){if(!valid(d)){$('error').textContent=t('invalid');return false}selected=d;$('date').value=G.iso(d);$('error').textContent='';if(sync)$('year').value=new Date(d).getUTCFullYear();render();return true}
@@ -46,7 +46,7 @@ function render(){if(!valid(selected))return;let i=G.index(selected),x=G.info(i,
 $('metrics').innerHTML=metric('pair',x.glyph+' · '+x.name,true)+metric('position',(i+1)+' / 60')+metric('stem',stemText(x.stem))+metric('branch',branchText(x.branch))+metric('before',G.iso(start-(i===0?60:0)*G.DAY))+metric('after',G.iso(start+60*G.DAY));
 const colors=['#63976a','#c75743','#b68d3e','#8796a2','#486c98'];
 $('cycle').innerHTML=Array.from({length:60},(_,n)=>{let d=start+n*G.DAY,v=G.info(n,li);return '<button class="cell'+(d===selected?' selected':'')+(d===today()?' now':'')+(matches(n)?' match':'')+'" style="--phase:'+colors[Math.floor((n%10)/2)]+'" data-date="'+G.iso(d)+'" '+(valid(d)?'':'disabled')+'><small>'+(n+1)+' · '+G.iso(d)+'</small><b>'+esc(v.glyph+' '+v.name)+'</b><small>'+esc(v.stem.element+' '+v.stem.polarity+' / '+v.branch.animal)+'</small></button>'}).join('');
-$('cycle').querySelectorAll('button').forEach(b=>b.onclick=()=>setDate(G.parse(b.dataset.date),true));
+$('cycle').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(setDate(G.parse(b.dataset.date),true))search()});
 $('back').href='index.html?date='+encodeURIComponent(G.iso(selected))+'&lang='+langs[li];
 }
 function search(){let y=Number($('year').value);if($('year').value===''||!Number.isInteger(y)||Math.abs(y)>9999){$('count').textContent=t('invalid');$('results').innerHTML='';last=[];return}last=G.search(y,...filters());$('count').textContent=t('found')+last.length+(last.length?'':' · '+t('none'));$('results').innerHTML=last.map(d=>'<button data-date="'+G.iso(d)+'">'+esc(G.iso(d)+' · '+G.label(G.index(d),li))+'</button>').join('');$('results').querySelectorAll('button').forEach(b=>b.onclick=()=>setDate(G.parse(b.dataset.date)));render()}
